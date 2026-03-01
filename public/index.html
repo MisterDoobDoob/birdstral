@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Birdstral</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <div id="app">
+    <div class="glass-bg"></div>
+    <div class="blob blob1"></div>
+    <div class="blob blob2"></div>
+
+    <header>
+      <div class="logo" id="logo-refresh">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+        </svg>
+        <span>Birdstral</span>
+      </div>
+      <div id="connection-status" class="connection-status">
+        <div class="status-item">
+          <span class="indicator" id="indicator-0"></span>
+          <span class="label">Phone 1</span>
+        </div>
+        <div class="status-item">
+          <span class="indicator" id="indicator-1"></span>
+          <span class="label">Phone 2</span>
+        </div>
+      </div>
+    </header>
+
+    <main id="view-initial" class="view active">
+      <h1>Connect your devices</h1>
+      <p class="subtitle">Stream gyroscope & accelerometer data seamlessly over your local network.</p>
+
+      <div class="actions">
+        <button id="btn-host" class="btn btn-primary">
+          <span>Host Session (Laptop)</span>
+        </button>
+        <button id="btn-join" class="btn btn-secondary">
+          <span>Join Session (Phone)</span>
+        </button>
+      </div>
+    </main>
+
+    <main id="view-host-wait" class="view">
+      <h1>Waiting for Phone...</h1>
+      <p class="subtitle">Go to this URL on your phone and enter the code below:</p>
+      <br>
+      <p class="subtitle" style="margin-bottom: 0.5rem; font-size: 0.9rem;">Device Access URL:</p>
+      <div class="url-display" id="url-display"></div>
+
+      <div class="code-display" id="session-code"></div>
+      <div class="spinner"></div>
+    </main>
+
+    <main id="view-host-active" class="view">
+      <div class="active-header">
+        <p>Session Code: <strong id="active-session-code"
+            style="letter-spacing: 0.1em; color: var(--primary);"></strong></p>
+        <p id="waiting-status" style="font-size: 0.9em; color: var(--text-muted);">Waiting for phones...</p>
+      </div>
+
+      <div id="flap-overlay" class="flap-overlay">
+        <span class="flap-emoji">🐦</span>
+        <span class="flap-text">FLAP DETECTED!</span>
+      </div>
+
+      <div id="game-container" class="game-container">
+        <canvas id="game-canvas"></canvas>
+        <div id="game-over" class="game-over">
+          <h2>GAME OVER</h2>
+          <p>Score: <span id="final-score">0</span></p>
+          <button id="btn-restart" class="btn btn-primary">Restart</button>
+        </div>
+        <div class="game-score">Score: <span id="current-score">0</span></div>
+      </div>
+
+      <!-- Hidden dashboard elements to keep JS from breaking -->
+      <div style="display: none;">
+        <div id="dashboard-0">
+          <div id="phone-model-0"></div>
+          <span id="val-alpha-0"></span><span id="val-beta-0"></span><span id="val-gamma-0"></span>
+          <span id="val-acc-x-0"></span><span id="val-acc-y-0"></span><span id="val-acc-z-0"></span>
+          <span id="val-acc-interval-0"></span>
+        </div>
+        <div id="dashboard-1">
+          <div id="phone-model-1"></div>
+          <span id="val-alpha-1"></span><span id="val-beta-1"></span><span id="val-gamma-1"></span>
+          <span id="val-acc-x-1"></span><span id="val-acc-y-1"></span><span id="val-acc-z-1"></span>
+          <span id="val-acc-interval-1"></span>
+        </div>
+      </div>
+    </main>
+
+    <main id="view-client-join" class="view">
+      <h1>Join Session</h1>
+      <p class="subtitle">Enter the 4-letter code shown on your laptop.</p>
+
+      <div class="input-group">
+        <input type="text" id="input-code" maxlength="4" placeholder="ABCD" autocomplete="off"
+          autocapitalize="characters" />
+        <button id="btn-connect" class="btn btn-primary">Connect</button>
+      </div>
+      <p class="error-msg" id="join-error"></p>
+    </main>
+
+    <main id="view-client-active" class="view">
+      <div class="streaming-status">
+        <div class="pulse-ring"></div>
+        <h2>Streaming Data</h2>
+        <div class="data-pills">
+          <span class="pill" id="pill-mode">Gyrometer</span>
+        </div>
+        <p>Keep this page open while moving your phone.</p>
+      </div>
+    </main>
+
+  </div>
+  <script src="app.js"></script>
+</body>
+
+</html>
